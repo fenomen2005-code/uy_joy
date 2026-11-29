@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}{{ uy.sarlavha }} | Uy-joy{% endblock %}
+
+{% block content %}
+<div class="detail-wrap">
+    <a href="{% url 'home' %}" class="back">← Orqaga</a>
+
+    <div class="detail-card">
+        <img src="{{ uy.rasm.url }}" alt="{{ uy.sarlavha }}" class="detail-img">
+
+        <div class="detail-info">
+            <span class="badge {{ uy.turi }}">{{ uy.get_turi_display }}</span>
+            <h1>{{ uy.sarlavha }}</h1>
+            <p class="manzil">📍 {{ uy.manzil }}</p>
+            <p class="info">🛏 {{ uy.xonalar_soni }} xona &nbsp;·&nbsp; 📐 {{ uy.maydon }} m²</p>
+            <p class="narx">
+                {{ uy.narx|intcomma }} so'm{% if uy.turi == 'ijara' %} <span>/ oy</span>{% endif %}
+            </p>
+
+            {% if uy.tavsif %}
+            <div class="tavsif">
+                <h4>Tavsif</h4>
+                <p>{{ uy.tavsif|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+
+            <a href="{% url 'contact' %}" class="btn">Murojaat qilish</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

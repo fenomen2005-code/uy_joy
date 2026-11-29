@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Sad'o",
+    "district": "Yashnobod tumani",
+    "address": "Sad'o TJM, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/sado/",
+    "image": "https://shakhin.uz/rasmlar/sado.jpg"
+  },
+  {
+    "name": "San'at",
+    "district": "Yashnobod tumani",
+    "address": "San'at TJM, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/sanat/",
+    "image": "https://shakhin.uz/rasmlar/sanat.jpg"
+  },
+  {
+    "name": "Voha",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Voha TJM, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/voha/",
+    "image": "https://shakhin.uz/rasmlar/voha.jpg"
+  },
+  {
+    "name": "Yunusobod",
+    "district": "Yunusobod tumani",
+    "address": "Yunusobod tumani, Nurmakon MFY",
+    "url": "https://shakhin.uz/uz/loyihalar/yunusobod/",
+    "image": "https://shakhin.uz/rasmlar/yunusobod.jpg"
+  },
+  {
+    "name": "Zamon",
+    "district": "Yashnobod tumani",
+    "address": "Zamon TJM, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/zamon/",
+    "image": "https://shakhin.uz/rasmlar/zamon.jpg"
+  },
+  {
+    "name": "Yangi Baxt",
+    "district": "Yashnobod tumani",
+    "address": "Yashnobod tumani, Olmos MFY",
+    "url": "https://shakhin.uz/uz/loyihalar/yangi-baxt/",
+    "image": "https://shakhin.uz/rasmlar/yangi-baxt.jpg"
+  },
+  {
+    "name": "4U Tashkent",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "4U Tashkent TJM, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/4u-tashkent/",
+    "image": "https://shakhin.uz/rasmlar/4u-tashkent.jpg"
+  },
+  {
+    "name": "Botanika Saroyi",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Mirzo Ulug'bek tumani, Shahriobod ko'chasi, 38/3",
+    "url": "https://shakhin.uz/uz/loyihalar/botanika-saroyi/",
+    "image": "https://shakhin.uz/rasmlar/botanika-saroyi.jpg"
+  },
+  {
+    "name": "Flagman",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Flagman TJM, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/flagman/",
+    "image": "https://shakhin.uz/rasmlar/flagman.jpg"
+  },
+  {
+    "name": "Jomiy",
+    "district": "Olmazor tumani",
+    "address": "Toshkent tumani, Assalom Jomiy TJM",
+    "url": "https://shakhin.uz/uz/loyihalar/jomiy/",
+    "image": "https://shakhin.uz/rasmlar/jomiy.jpg"
+  },
+  {
+    "name": "Maftun Makon",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Mirzo Ulug'bek tumani, Alisherobod MFY",
+    "url": "https://shakhin.uz/uz/loyihalar/maftun-makon/",
+    "image": "https://shakhin.uz/rasmlar/maftun-makon.jpg"
+  },
+  {
+    "name": "Meros",
+    "district": "Mirobod tumani",
+    "address": "8 Mart ko'chasi, 57, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/meros/",
+    "image": "https://shakhin.uz/rasmlar/meros.jpg"
+  },
+  {
+    "name": "Saadiyat",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Mirzo Ulug'bek tumani, Oqqo'rg'on MFY",
+    "url": "https://shakhin.uz/uz/loyihalar/saadiyat/",
+    "image": "https://shakhin.uz/rasmlar/saadiyat.webp"
+  },
+  {
+    "name": "Regnum Plaza",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Mirzo Ulug'bek tumani, Sayram ko'chasi",
+    "url": "https://shakhin.uz/uz/loyihalar/regnum-plaza/",
+    "image": "https://shakhin.uz/rasmlar/regnum-plaza.webp"
+  },
+  {
+    "name": "Center One",
+    "district": "Yashnobod tumani",
+    "address": "Sodiq Azimov ko'chasi, 46A, Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/center-one/",
+    "image": "https://shakhin.uz/rasmlar/center-one.webp"
+  },
+  {
+    "name": "Crystal Avenue",
+    "district": "Yangi Toshkent",
+    "address": "Yangi Toshkent, Istiqbol MSG",
+    "url": "https://shakhin.uz/uz/loyihalar/crystal-avenue/",
+    "image": "https://shakhin.uz/rasmlar/crystal-avenue.jpg"
+  },
+  {
+    "name": "Bayterak-2",
+    "district": "Yangi Toshkent",
+    "address": "Yangi Toshkent, Astana kvartali",
+    "url": "https://shakhin.uz/uz/loyihalar/bayterak-2/",
+    "image": "https://shakhin.uz/rasmlar/bayterak-2.webp"
+  },
+  {
+    "name": "MA'VO",
+    "district": "Yangi Toshkent",
+    "address": "Yangi Toshkent",
+    "url": "https://shakhin.uz/uz/loyihalar/mavo/",
+    "image": "https://shakhin.uz/rasmlar/mavo.webp"
+  },
+  {
+    "name": "Makani",
+    "district": "Mirzo Ulug‘bek tumani",
+    "address": "Mirzo Ulug'bek tumani, Temur Malik ko'chasi, 3A",
+    "url": "https://shakhin.uz/uz/loyihalar/makani/",
+    "image": "https://shakhin.uz/rasmlar/makani.jpg"
+  }
+]

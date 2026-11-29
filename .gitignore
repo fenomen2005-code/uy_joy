@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+
+.env
+.venv/
+db.sqlite3*
+media/
+__pycache__/
+*.bak
+.qidiruv-zaxira/

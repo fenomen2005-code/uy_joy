@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish | Uy-joy e'lonlari</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="login-page">
+
+<div class="login-box">
+    <h2>TURDIBOYEV OLMOSBEK</h2>
+    <p class="login-sub">Uy-joy e'lonlari sayti</p>
+
+    {% if form.errors %}
+        <p class="error">Login yoki parol noto'g'ri!</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.username.id_for_label }}">Login</label>
+        {{ form.username }}
+
+        <label for="{{ form.password.id_for_label }}">Parol</label>
+        {{ form.password }}
+
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-full">Kirish</button>
+    </form><p class="auth-switch">Akkauntingiz yo‘qmi? <a href="{% url 'register' %}">Ro‘yxatdan o‘tish</a></p>
+</div>
+
+</body>
+</html>

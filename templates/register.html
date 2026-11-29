@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro‘yxatdan o‘tish | Uy-joy e'lonlari</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="login-page">
+
+<div class="login-box">
+    <h2>Ro‘yxatdan o‘tish</h2>
+    <p class="login-sub">Parol kamida 8 belgidan iborat bo‘lsin.</p>
+    <form method="post">{% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <label for="{{ field.id_for_label }}">{% if field.name == 'username' %}Login{% elif field.name == 'password1' %}Parol{% else %}Parolni takrorlang{% endif %}</label>
+        {{ field }}{{ field.errors }}
+        {% endfor %}
+        <button class="btn btn-full">Ro‘yxatdan o‘tish</button>
+    </form>
+    <p class="auth-switch"><a href="{% url 'login' %}">Akkauntga kirish</a></p>
+</div></body></html>

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Mening e'lonlarim | Uy-joy{% endblock %}
+
+{% block content %}
+<div class="form-card wide">
+    <h2>Mening e'lonlarim</h2>
+    <a href="{% url 'elon_qoshish' %}" class="btn">+ Yangi e'lon</a>
+
+    {% for uy in uylar %}
+    <div class="my-item">
+        <div>
+            <a href="{% url 'uy_detail' uy.public_id %}">{{ uy.sarlavha }}</a>
+            <p class="manzil">{{ uy.narx }} so'm · {{ uy.maydon }} m²</p>
+        </div>
+        {% if uy.tasdiqlangan %}
+            <span class="badge sotuv">Tasdiqlangan</span>
+        {% else %}
+            <span class="badge ijara">Tekshiruvda</span>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p class="empty">Hali e'loningiz yo'q.</p>
+    {% endfor %}
+</div>
+{% endblock %}

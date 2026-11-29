@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Uy-joy e'lonlari{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="logo">TURDIBOYEV OLMOSBEK</a>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Bosh sahifa</a></li>
+        <li><a href="{% url 'majmualar' %}">Yangi uylar</a></li>
+        <li><a href="{% url 'sotuv' %}">Sotuv</a></li>
+        <li><a href="{% url 'ijara' %}">Ijara</a></li>
+        {% if user.is_authenticated %}
+        <li><details class="listing-menu"><summary>E’lonlar</summary><div>
+            <a href="{% url 'elon_qoshish' %}">E’lon berish</a>
+            <a href="{% url 'mening_elonlarim' %}">Mening e’lonlarim</a>
+        </div></details></li>
+        {% endif %}
+        {% if user.is_staff %}
+        <li><a href="/boshqaruv-7x9k/">Boshqaruv</a></li>
+        {% endif %}
+        <li><a href="{% url 'contact' %}">Murojaat</a></li>
+    </ul>
+
+    {% if user.is_authenticated %}
+    <div class="nav-actions">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-outline">Chiqish</button>
+        </form>
+    </div>
+    {% endif %}
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer id="murojat" class="footer">
+    <p class="copy">© {% now "Y" %} Barcha huquqlar himoyalangan</p>
+</footer>
+
+</body>
+</html>

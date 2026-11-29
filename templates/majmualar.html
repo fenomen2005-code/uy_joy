@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Yangi uylar | UY_JOY{% endblock %}
+{% block content %}
+<section class="hero"><h1>Yangi uylar</h1><p>Shakhin Group · Toshkent va uning atrofidagi {{ projects|length }} ta turar joy majmuasi</p></section>
+<section class="project-catalog" aria-label="Turar joy majmualari"><div class="grid">
+{% for project in projects %}
+<article class="card">
+    <div class="card-img"><img loading="lazy" src="{{ project.image }}" alt="{{ project.name }} turar joy majmuasi" referrerpolicy="no-referrer"></div>
+    <div class="card-body"><h2>{{ project.name }}</h2>
+        <p class="manzil">{{ project.address }}</p>
+        <a class="btn" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Shakhin Group’da ko‘rish</a>
+    </div>
+</article>
+{% endfor %}</div></section>
+{% endblock %}

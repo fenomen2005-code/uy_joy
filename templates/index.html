@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block title %}{% if section == 'ijara' %}Ijaraga beriladigan uylar{% elif section == 'sotuv' %}Sotiladigan uylar{% else %}Uy-joy e'lonlari{% endif %}{% endblock %}
+
+{% block content %}
+{% load uy_katalog %}
+{% katalog_natijalari tuman turi xonalar narx_min narx_max request.GET.q|default:"" as projects %}
+<section class="hero">
+    <h1>{% if section == 'ijara' %}Ijaraga beriladigan uylar{% elif section == 'sotuv' %}Sotiladigan uylar{% else %}Uy-joy e'lonlari{% endif %}</h1>
+    <p>{% if section == 'ijara' %}Uylarni oylik ijara narxi, tumani va xonalar soni bo‘yicha tanlang.{% elif section == 'sotuv' %}Sotuvdagi uylarning umumiy narxi va maydonini solishtiring.{% else %}Sotuv va ijara bo‘yicha tasdiqlangan e’lonlar{% endif %}</p>
+</section>
+
+<form method="get" class="search-bar">
+    <input type="search" name="q" value="{{ request.GET.q }}" maxlength="150"
+           placeholder="Uy nomi, tuman yoki manzil" aria-label="Uy qidirish">
+    {% for key, value in request.GET.items %}{% if key == 'turi' or key == 'xonalar' or key == 'narx_min' or key == 'narx_max' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
+    <select name="tuman">
+        <option value="">Barcha tumanlar</option>
+        {% for kod, nom in tumanlar %}
+        <option value="{{ kod }}" {% if tuman == kod %}selected{% endif %}>{{ nom }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">Qidirish</button>
+</form>
+
+<div class="layout">
+    <aside class="sidebar">
+        <form method="get" class="filter-panel">
+            <h3>Filtrlar</h3>
+            <input type="hidden" name="q" value="{{ request.GET.q }}">
+
+            {% if not section %}<label for="f-turi">Turi</label>
+            <select id="f-turi" name="turi">
+                <option value="">Barchasi</option>
+                <option value="sotuv" {% if turi == 'sotuv' %}selected{% endif %}>Sotuv</option>
+                <option value="ijara" {% if turi == 'ijara' %}selected{% endif %}>Ijara</option>
+            </select>
+
+            {% endif %}<label for="f-tuman">Tuman</label>
+            <select id="f-tuman" name="tuman">
+                <option value="">Barcha tumanlar</option>
+                {% for kod, nom in tumanlar %}
+                <option value="{{ kod }}" {% if tuman == kod %}selected{% endif %}>{{ nom }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="f-xona">Xonalar soni</label>
+            <select id="f-xona" name="xonalar">
+                <option value="">Barchasi</option>
+                <option value="1" {% if xonalar == '1' %}selected{% endif %}>1 xona</option>
+                <option value="2" {% if xonalar == '2' %}selected{% endif %}>2 xona</option>
+                <option value="3" {% if xonalar == '3' %}selected{% endif %}>3 xona</option>
+                <option value="4" {% if xonalar == '4' %}selected{% endif %}>4 xona va undan ko'p</option>
+            </select>
+
+            <label>Narx (so'm)</label>
+            <div class="narx-range">
+                <input type="number" name="narx_min" placeholder="dan" value="{{ narx_min }}">
+                <input type="number" name="narx_max" placeholder="gacha" value="{{ narx_max }}">
+            </div>
+
+            <button type="submit" class="btn btn-full">Qo'llash</button>
+            <a href="{{ request.path }}" class="reset">Tozalash</a>
+        </form>
+    </aside>
+
+    <section class="listings">
+        <p class="result-count"><strong>{{ jami }}</strong> ta e’lon{% if projects %} va {{ projects|length }} ta yangi uy majmuasi{% endif %} topildi</p>
+
+        <div class="grid">
+            {% for uy in uylar %}
+            <div class="card">
+                <div class="card-img">
+                    <img src="{{ uy.rasm.url }}" alt="{{ uy.sarlavha }}">
+                    <span class="badge {{ uy.turi }}">{{ uy.get_turi_display }}</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>{{ uy.sarlavha }}</h3>
+                    <p class="manzil">📍 {% if uy.tuman %}{{ uy.get_tuman_display }}, {% endif %}{{ uy.manzil }}</p>
+                    <p class="info">🛏 {{ uy.xonalar_soni }} xona &nbsp;·&nbsp; 📐 {{ uy.maydon }} m²</p>
+                    <p class="narx">
+                        {{ uy.narx|intcomma }} so'm{% if uy.turi == 'ijara' %} <span>/ oy</span>{% endif %}
+                    </p>
+                    <a href="{% url 'uy_detail' uy.public_id %}" class="btn">Batafsil</a>
+                </div>
+            </div>
+            {% empty %}{% if not projects %}
+            <p class="empty">Bu filtr bo'yicha e'lon topilmadi.</p>
+            {% endif %}{% endfor %}
+{% for project in projects %}
+<article class="card">
+    <div class="card-img"><img loading="lazy" src="{{ project.image }}" alt="{{ project.name }}"></div>
+    <div class="card-body"><h3>{{ project.name }}</h3><p class="manzil">{{ project.address }}</p>
+    <a class="btn" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Shakhin Group’da ko‘rish</a></div>
+</article>
+{% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
